@@ -1,0 +1,111 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <title>Abdulqader Dhafer</title>
+
+    <meta name="author" content="Abdulqader Dhafer">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css">
+    
+  </head>
+
+  <body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+      <tr style="padding:0px">
+        <td style="padding:0px">
+          <table class="intro-table" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+            <tr style="padding:0px">
+              <td class="intro-text-cell" style="padding:2.5%;width:63%;vertical-align:middle">
+                <p class="name">
+                  <strong>Abdulqader</strong> Dhafer | <strong>عبد القادر</strong> ظافر
+                </p>
+                <p class="muted">aamd2 [at] leicester [dot] ac [dot] uk</p>
+                <p>
+                  I am a first-year Computer Science PhD student at the University of Leicester, working within <a href="https://www.danilab.org/" rel="external nofollow noopener" target="_blank">
+                  <img src="images/DANiLab_Logo.png" class="logo-on-light"
+                  alt="DANiLab" style="height:2em;width:auto;vertical-align:middle;display:inline;"></a> and under the supervision of Dr. Daniel Zhou Hao and Dr. Tim Pearce.
+                  I received my MComp (undergraduate with integrated master's) in Computer Science from the <a href="https://www.le.ac.uk/" rel="external nofollow noopener" target="_blank">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Coat_of_arms_of_the_University_of_Leicester.svg"
+                  alt="University of Leicester" style="height:2em;width:auto;vertical-align:middle;display:inline;"> University of Leicester</a> in 2025, where I graduated with first-class honours.
+                </p>
+                <p style="text-align:center">
+                  <a href="https://www.linkedin.com/in/abdulqaderdhafer/">LinkedIn</a>
+                </p>
+              </td>
+              <td class="intro-photo-cell" style="padding:2.5%;width:37%;max-width:37%">
+                <img class="profile-photo" style="width:100%;max-width:100%;object-fit: cover; border-radius: 60%;" alt="profile photo" src="images/AbdulqaderDhafer.jpeg">
+              </td>
+            </tr>
+          </tbody></table>
+          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+              <tr>
+              <td style="padding:16px;width:100%;vertical-align:middle">
+                <h2>Research</h2>
+                <p>
+                  I am interested in World Action Models (WAMs), Vision-Language-Action Models (VLAs), and robotic locomotion and navigation, towards building more capable, generalisable embodied agents.                </p>
+              </td>
+            </tr>
+          </tbody></table>
+          <div class="paper-card">
+            <table><tbody>
+              <tr>
+                <td class="paper-img-cell">
+                  <img src="images/iss_nmrteaser.png" alt="Embodied Interpretability teaser" class="paper-img">
+                </td>
+                <td class="paper-content-cell">
+                  <a href="https://arxiv.org/abs/2605.00321">
+                    <span class="papertitle">Embodied Interpretability: Linking Causal Understanding to Generalization in Vision-Language-Action Models</span>
+                  </a>
+                  <br>
+                  <span class="paper-authors"><a href="https://hanxin-zhang.github.io/" class="author-link">Hanxin Zhang</a>, Mingshuo Xu, <strong>Abdulqader Dhafer</strong>, Shigang Yue, Hongbiao Dong, <a href="https://le.ac.uk/people/daniel-hao">Zhou Daniel Hao</a></span>
+                  <br>
+                  <em>ICML 2026</em> &nbsp;/&nbsp;
+                  <a href="https://robot-future.github.io/vla-explain/">project page</a> /
+                  <a href="data/iss_nmr.bib">bibtex</a>
+                  <p class="paper-desc">A causal interpretability framework for Vision-Language-Action models that diagnoses generalisation by measuring reliance on task-relevant versus spurious visual features.</p>
+                </td>
+              </tr>
+            </tbody></table>
+          </div>
+        </td>
+      </tr>
+    </table>
+    <script>
+      (function() {
+        const toggle = document.getElementById('themeToggle');
+        const root = document.documentElement;
+        const stored = localStorage.getItem('theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        function applyTheme(theme) {
+          if (theme === 'system') {
+            root.removeAttribute('data-theme');
+          } else {
+            root.setAttribute('data-theme', theme);
+          }
+          const isDark = theme === 'dark' || (theme === 'system' && systemDark);
+          toggle.textContent = isDark ? '☀️' : '🌙';
+        }
+
+        applyTheme(stored || 'system');
+
+        toggle.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme');
+          const next = (current === 'dark') ? 'light' : 'dark';
+          localStorage.setItem('theme', next);
+          applyTheme(next);
+        });
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+          if (!localStorage.getItem('theme')) {
+            applyTheme('system');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
